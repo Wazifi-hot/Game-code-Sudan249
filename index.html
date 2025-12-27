@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Game Code Sudan</title>
+
+<style>
+body{
+  font-family:Tahoma;
+  background:#0f172a;
+  color:white;
+  margin:0;
+  text-align:center
+}
+header{
+  background:#020617;
+  padding:20px
+}
+.cards{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin:20px;
+  flex-wrap:wrap
+}
+.card{
+  background:#1e293b;
+  padding:20px;
+  width:200px;
+  border-radius:10px;
+  cursor:pointer
+}
+.card:hover{
+  background:#334155
+}
+#formSection{
+  background:#020617;
+  padding:20px;
+  margin:20px;
+  border-radius:10px
+}
+input,select,button{
+  width:90%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:6px;
+  border:none
+}
+button{
+  background:#22c55e;
+  font-size:16px;
+  cursor:pointer
+}
+.hidden{
+  display:none
+}
+.payment-info{
+  background:#020617;
+  border:1px solid #334155;
+  border-radius:8px;
+  padding:10px;
+  margin:10px
+}
+footer{
+  margin-top:40px;
+  font-size:14px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎮 Game Code Sudan</h1>
+  <p>شحن الألعاب وبطاقات الدفع في السودان</p>
+</header>
+
+<section class="cards">
+  <div class="card" onclick="openForm('freefire')">🔥 شحن فري فاير</div>
+  <div class="card" onclick="openForm('pubg')">🎯 شحن ببجي</div>
+  <div class="card" onclick="openForm('visa')">💳 فيزا / ماستر كارد</div>
+</section>
+
+<section id="formSection" class="hidden">
+  <h2 id="gameTitle"></h2>
+
+  <input type="text" id="playerId" placeholder="ID اللاعب / الحساب">
+
+  <select id="amount">
+    <option>اختر الباقة</option>
+  </select>
+
+  <select id="payment">
+    <option>اختر طريقة الدفع</option>
+    <option>فوري</option>
+    <option>ماي كاش</option>
+  </select>
+
+  <div class="payment-info">
+    <p>💰 فوري السودان: <strong>51612876</strong></p>
+    <p>💰 ماي كاش: <strong>401762443</strong></p>
+    <small>بعد الدفع أرسل إشعار التحويل عبر واتساب</small>
+  </div>
+
+  <button onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+</section>
+
+<footer>
+  <p>© 2025 Game Code Sudan</p>
+</footer>
+
+<script>
+let currentGame = "";
+
+function openForm(game){
+  currentGame = game;
+  document.getElementById("formSection").classList.remove("hidden");
+  let title = document.getElementById("gameTitle");
+  let amount = document.getElementById("amount");
+  amount.innerHTML = "";
+
+  if(game === "freefire"){
+    title.innerText = "شحن فري فاير";
+    addOptions(["100 جوهرة","310 جوهرة","520 جوهرة","1060 جوهرة"]);
+  }
+
+  if(game === "pubg"){
+    title.innerText = "شحن شدات ببجي";
+    addOptions(["60 UC","325 UC","660 UC","1800 UC"]);
+  }
+
+  if(game === "visa"){
+    title.innerText = "بطاقات فيزا / ماستر كارد";
+    addOptions(["10$","25$","50$"]);
+  }
+}
+
+function addOptions(list){
+  let select = document.getElementById("amount");
+  list.forEach(item=>{
+    let option = document.createElement("option");
+    option.text = item;
+    select.add(option);
+  });
+}
+
+function sendOrder(){
+  let id = document.getElementById("playerId").value;
+  let amount = document.getElementById("amount").value;
+  let payment = document.getElementById("payment").value;
+
+  let message =
+`طلب شحن جديد 🔥
+اللعبة: ${currentGame}
+الحساب: ${id}
+الباقة: ${amount}
+طريقة الدفع: ${payment}
+
+فوري: 51612876
+ماي كاش: 401762443`;
+
+  let phone = "218931831472";
+  let url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+  window.open(url,"_blank");
+}
+</script>
+
+</body>
+  </html>
